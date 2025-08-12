@@ -1,0 +1,72 @@
+# Create a zip file with the HTML code for the Daily Hadees page
+
+html_code = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Hadees</title>
+<style>
+    body {
+        background-color: black;
+        color: goldenrod;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+    }
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    .arabic {
+        font-size: 1.5em;
+        margin: 20px 0;
+        font-family: 'Amiri', serif;
+    }
+    .english {
+        font-size: 1.2em;
+        margin: 10px 0;
+    }
+    .reference {
+        font-size: 0.9em;
+        color: #ccc;
+    }
+</style>
+</head>
+<body>
+    <h1>🌙 Daily Hadees 🌙</h1>
+    <div id="hadees">
+        Loading...
+    </div>
+
+<script>
+fetch("https://gist.githubusercontent.com/Nayab-95/4c613530e44d5e99738bcd44a74c9867/raw/hadees.json")
+.then(response => response.json())
+.then(data => {
+    const today = new Date();
+    const index = today.getDate() % data.length;
+    const hadees = data[index];
+
+    document.getElementById("hadees").innerHTML = `
+        <div class="arabic">${hadees.arabic}</div>
+        <div class="english">${hadees.english}</div>
+        <div class="reference">${hadees.reference}</div>
+    `;
+});
+</script>
+</body>
+</html>
+"""
+
+# Save HTML to a file
+file_path = "/mnt/data/daily_hadees.html"
+with open(file_path, "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+# Zip the file
+import zipfile
+
+zip_path = "/mnt/data/daily_hadees.zip"
+with zipfile.ZipFile(zip_path, "w") as zipf:
+    zipf.write(file_path, arcname="daily_hadees.html")
+
+zip_path
